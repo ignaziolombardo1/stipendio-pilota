@@ -1068,9 +1068,7 @@ html, body { touch-action: pan-x pan-y; }
         <p class="small muted">Scrivi una volta gli orari dei tuoi turni: quando scegli il turno in un giorno, l'orario si compila da solo.</p>
         <div id="shp-list"></div>
         <button type="button" id="shp-add">Aggiungi un turno</button>
-        <label class="f" for="normH">Ore normali in un giorno di lavoro<input id="normH" type="text" inputmode="decimal" autocomplete="off"></label>
-        <p class="small muted">Per 6 ore e mezza scrivi 6,5 oppure 6:30. Oltre queste ore, quello che fai in più è straordinario.</p>
-        <p class="small muted">Quello che supera queste ore viene contato come straordinario nel prospetto.</p>
+        <p class="small muted">Lo straordinario lo segni tu: tocca un giorno nel calendario e usa + e − sotto «Straordinario». L'app non lo calcola da sola dalle ore del turno.</p>
         <h3 style="margin:10px 0 4px;font-size:15px">Ferie e permessi dell'anno</h3>
         <div class="fields"><label class="f" for="lv-f">Giorni di ferie spettanti<input id="lv-f" type="text" inputmode="decimal" autocomplete="off"></label><label class="f" for="lv-p">Giorni di permesso spettanti<input id="lv-p" type="text" inputmode="decimal" autocomplete="off"></label><label class="f" for="lv-f0">Ferie già usate (non segnate qui)<input id="lv-f0" type="text" inputmode="decimal" autocomplete="off"></label><label class="f" for="lv-p0">Permessi già usati (non segnati qui)<input id="lv-p0" type="text" inputmode="decimal" autocomplete="off"></label></div>
         <p class="small muted">Ogni giorno che segni come ferie o permesso viene scalato da solo. Se i tuoi permessi sono a ore, convertili in giorni.</p>
@@ -2594,7 +2592,7 @@ create policy "solo i miei dati" on stipendio_pilota
     });
   }
   var editId = null;
-  var APP_VERSION = "2026-11-27.92";
+  var APP_VERSION = "2026-12-04.93";
   function fillNotes() {
     var cnt = {}, last = {};
     Object.keys(S.spent).sort().forEach(function (k) { S.spent[k].forEach(function (e) { var n = (e.note || "").trim(); if (n && !/^Rifornimento /.test(n)) { cnt[n] = (cnt[n] || 0) + 1; last[n] = e.cat; } }); });
@@ -4896,9 +4894,9 @@ create policy "solo i miei dati" on stipendio_pilota
   function durMin(h1, h2) { if (!h1 || !h2) return 0; var a = h1.split(":"), b = h2.split(":"), m1 = +a[0] * 60 + +a[1], m2 = +b[0] * 60 + +b[1]; if (m2 <= m1) m2 += 1440; return m2 - m1; }
   function fmtH(m) { return Math.floor(m / 60) + "h" + (m % 60 ? " " + (m % 60) + "m" : ""); }
   function proData(key) {
-    var rows = [], cnt = { L: 0, R: 0, F: 0, M: 0, P: 0 }, mins = 0, none = 0, ot = 0, hol = 0, todo = 0, ss = shiftS(), norm = Math.round(S.normH * 60);
+    var rows = [], cnt = { L: 0, R: 0, F: 0, M: 0, P: 0 }, mins = 0, none = 0, ot = 0, hol = 0, todo = 0, ss = shiftS();
     cmDays(key).forEach(function (k) {
-      var sh = S.shifts[k], d = dOf(k), sb = sh ? ss.filter(function (x) { return x[0] === sh.s; })[0] : null, m = sh && sh.t === "L" ? durMin(sh.h1, sh.h2) : 0, xo = sh && sh.t === "L" && sh.ot > 0 ? Math.round(sh.ot * 60) : 0, o = (m > norm ? m - norm : 0) + xo, hd = isHol(k); m += xo;
+      var sh = S.shifts[k], d = dOf(k), sb = sh ? ss.filter(function (x) { return x[0] === sh.s; })[0] : null, m = sh && sh.t === "L" ? durMin(sh.h1, sh.h2) : 0, xo = sh && sh.t === "L" && sh.ot > 0 ? Math.round(sh.ot * 60) : 0, o = xo, hd = isHol(k); m += xo;
       if (sh) cnt[sh.t]++; else { none++; if (k < TODAY_KEY) todo++; }
       mins += m; ot += o; if (sh && sh.t === "L" && hd) hol++;
       rows.push({ k: k, day: WDN[d.getDay()] + " " + d.getDate(), st: sh ? (SHIFT_T.filter(function (x) { return x[0] === sh.t; })[0] || [0, ""])[1] : "—", tr: sh && sh.t === "L" && sb && sh.s ? sb[1] : "", ori: sh && sh.h1 && sh.h2 ? sh.h1 + "–" + sh.h2 : "", ore: m ? fmtH(m) : "", ot: o ? fmtH(o) : "", hol: hd, n: sh ? sh.n || "" : "" });
@@ -4982,8 +4980,6 @@ create policy "solo i miei dati" on stipendio_pilota
       pl.appendChild(row);
     });
     $("shp-add").onclick = function () { var id = "c" + Date.now().toString(36); S.shP.push({ id: id, name: "Nuovo turno", h1: "", h2: "" }); persist(); renderAll(); };
-    if (document.activeElement !== $("normH")) $("normH").value = String(S.normH).replace(".", ",");
-    $("normH").onchange = function () { var raw = this.value.trim(), mm = /^(\d{1,2}):(\d{2})$/.exec(raw), v = mm ? +mm[1] + +mm[2] / 60 : parseFloat(raw.replace(",", ".")); if (v > 0 && v <= 24) S.normH = v; this.value = String(S.normH).replace(".", ","); persist(); renderAll(); };
     renderIns();
   }
 
@@ -5300,7 +5296,7 @@ create policy "solo i miei dati" on stipendio_pilota
     $("ins-title").textContent = cmLabel(insM);
     $("ins-prev").onclick = function () { insM = cmShift(insM, -1); renderIns(); };
     $("ins-next").onclick = function () { insM = cmShift(insM, 1); renderIns(); };
-    $("ins-bh").textContent = "Le ore normali di un giorno sono " + insFmt(S.normH) + ": quello che fai in più è straordinario.";
+    $("ins-bh").textContent = "Lo straordinario lo segni tu con + e −: non viene calcolato in automatico.";
     // pennello
     var bx = $("ins-brush"); bx.innerHTML = "";
     var opts = S.shP.map(function (x) { return ["s" + x.id, x.name]; }).concat([["R", "Riposo"], ["F", "Ferie"], ["M", "Malattia"], ["P", "Permesso"], ["X", "Cancella"]]);
@@ -5970,6 +5966,9 @@ create policy "solo i miei dati" on stipendio_pilota
   }
   window.__cy = function () { return cyBuild(); };
   var CHANGELOG = [
+    { id: "2026-12-04a", date: "4 dicembre · nuovo", items: [
+      ["Straordinario solo come lo segni tu", "L'app non calcola più lo straordinario dalle ore del turno: conta solo quello che aggiungi con + e − quando tocchi un giorno."]
+    ] },
     { id: "2026-11-27a", date: "27 novembre · nuovo", items: [
       ["Accedi con Google", "Nella pagina Dati c'è «Continua con Google»: un tocco e i tuoi dati sono al sicuro nel cloud, senza password da ricordare."]
     ] },
