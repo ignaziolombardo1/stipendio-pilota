@@ -406,7 +406,7 @@ html[data-lh="1"] .fab { right: auto; left: max(16px, env(safe-area-inset-left, 
 .lg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
 .mmtop { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; } .mmtop > div { background: var(--surface2, var(--surface)); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; min-width: 0; } .mmtop h3 { margin: 0 0 6px; font-size: 13px; } .mmtop .r { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; padding: 2px 0; } .mmtop .r span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mmc { border: 1px solid var(--line); border-radius: 16px; margin: 10px 0; overflow: hidden; background: var(--surface); } .mmh { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; text-align: left; padding: 12px 14px; background: none; border: 0; color: inherit; font: inherit; cursor: pointer; } .mmh b { font-size: 15px; } .mmh small { color: var(--muted); display: block; font-weight: 400; } .mmh .pr { text-align: right; font-weight: 800; } .mmh svg { width: 100%; height: 34px; grid-column: 1 / -1; }
-.mmp { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #fff; } .mmb { padding: 0 14px 14px; } .mmb .smrow small { color: var(--muted); } .mmb ul { margin: 6px 0; padding-left: 18px; } .mmb li { margin: 6px 0; }
+.mmp { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 700; color: #fff; } .mmb { padding: 0 14px 14px; } .mmb .smrow small { color: var(--muted); } .rfix { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px; } .rfix label { flex: 1; min-width: 0; display: grid; gap: 4px; font-size: 13px; font-weight: 600; } .rfix input { width: 100%; min-width: 0; } .rfix button { flex: none; } .mmb ul { margin: 6px 0; padding-left: 18px; } .mmb li { margin: 6px 0; }
 .cyline { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; min-height: 30px; } .cyline span { padding: 3px 10px; border-radius: 99px; background: var(--surface2, #eee); font-weight: 700; font-size: 13px; }
 .cyprev { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0; } .cyprev div { text-align: center; font-size: 11px; border-radius: 10px; padding: 4px 2px; background: var(--surface2, #f3f3f3); min-width: 0; } .cyprev b { display: block; font-size: 13px; } .cyprev i { display: block; font-style: normal; font-weight: 700; color: #fff; border-radius: 6px; margin-top: 2px; font-size: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 1px 0; }
 .snaprow { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -2025,7 +2025,7 @@ create policy "solo i miei dati" on stipendio_pilota
     ["tile-inv", "Investimento", "Quanto hai versato questo mese.", false],
     ["tile-goals", "Obiettivo", "Il tuo primo obiettivo di risparmio.", false]
   ];
-  var DEFAULTS = { mrSeen: {}, seenPlan: false, guide: true, sweep: {}, saveMode: "", payRule: null, payDates: {}, tabsLv: false, leave: null, tred: null, xmas: null, workMode: "fisso", shifts: {}, shP: null, normH: 8, slip: {}, tabs: null, mods: null, skin: "grafite", home: null, couple: null, catRules: {}, deadlines: [], docs: [], broker: { name: "", url: "" }, payDay: 1, salary: 1800, rent: 550, bills: 120, ins: 65, sal2: 0, share: 100, dueRent: 5, dueBills: 10, dueIns: 20, taxPct: 26, costPct: 0.4, dv: 2, theme: "auto", lastBackup: 0, adv: { q: {}, years: 20, rata: 0, init: 0, step: 2, target: 0, day: 0, entry: 3, mgmt: 1.9 }, spesaPct: 15, svagoPct: 8,
+  var DEFAULTS = { realFix: {}, mrSeen: {}, seenPlan: false, guide: true, sweep: {}, saveMode: "", payRule: null, payDates: {}, tabsLv: false, leave: null, tred: null, xmas: null, workMode: "fisso", shifts: {}, shP: null, normH: 8, slip: {}, tabs: null, mods: null, skin: "grafite", home: null, couple: null, catRules: {}, deadlines: [], docs: [], broker: { name: "", url: "" }, payDay: 1, salary: 1800, rent: 550, bills: 120, ins: 65, sal2: 0, share: 100, dueRent: 5, dueBills: 10, dueIns: 20, taxPct: 26, costPct: 0.4, dv: 2, theme: "auto", lastBackup: 0, adv: { q: {}, years: 20, rata: 0, init: 0, step: 2, target: 0, day: 0, entry: 3, mgmt: 1.9 }, spesaPct: 15, svagoPct: 8,
     conf: {}, m13: 0, m14: 0, me: { name: "", surname: "", live: "", work: "", home: "", housing: "affitto", job: "", employer: "", orgType: "", contract: "", contractEnd: "" }, contacts: [], routes: [{ id: "r1", name: "Casa → lavoro", km: 70, toll: 3.3, car: "diesel", wd: [1, 2, 3, 4, 5] }], dayo: {},
     kmlB: 15, priceB: 2.01, extraB: 300, kmlD: 20, priceD: 2.24, extraD: 200,
     saveShare: 40, savedNow: 1000, months: 6, profile: "bilanciato", years: 20, saved: false };
@@ -2279,7 +2279,8 @@ create policy "solo i miei dati" on stipendio_pilota
   }
 
   /* ---------- nuovo mese ---------- */
-  function fundAdd(m) { return m.n > 0 ? Math.max(0, Math.min(m.plannedSave, Math.round(m.realSaved))) : m.plannedSave; }
+  function rsv(m) { var f = (S.realFix || {})[m.key]; return typeof f === "number" ? f : m.realSaved; }
+  function fundAdd(m) { return m.n > 0 ? Math.max(0, Math.min(m.plannedSave, Math.round(rsv(m)))) : m.plannedSave; }
   function monthGap(a, b) { var x = a.split("-"), y = b.split("-"); return (+y[0] - +x[0]) * 12 + (+y[1] - +x[1]); }
   function renderPending() {
     var box = $("newmonth");
@@ -2592,7 +2593,7 @@ create policy "solo i miei dati" on stipendio_pilota
     });
   }
   var editId = null;
-  var APP_VERSION = "2026-12-04.93";
+  var APP_VERSION = "2026-12-10.94";
   function fillNotes() {
     var cnt = {}, last = {};
     Object.keys(S.spent).sort().forEach(function (k) { S.spent[k].forEach(function (e) { var n = (e.note || "").trim(); if (n && !/^Rifornimento /.test(n)) { cnt[n] = (cnt[n] || 0) + 1; last[n] = e.cat; } }); });
@@ -2643,6 +2644,7 @@ create policy "solo i miei dati" on stipendio_pilota
   }
 
   /* ---------- Storico ---------- */
+  var rfOpen = "";
   function monthCard(m, live) {
     var v = verdict(m);
     var cats = CATS.map(function (c) {
@@ -2650,14 +2652,17 @@ create policy "solo i miei dati" on stipendio_pilota
       if (c.id === "altro" && !s) return "";
       return '<div class="catrow"><div class="top2"><span><span class="dot" style="background:' + c.color + ';margin-right:8px"></span>' + c.name + '</span><span class="num">' + eur2.format(s) + (c.id === "altro" ? "" : " di " + eur.format(b)) + "</span></div></div>";
     }).join("");
-    var diff = m.realSaved - (m.plannedSave + m.plannedInv);
-    var saved = m.n === 0 ? "—" : eur.format(m.realSaved);
+    var rf = (S.realFix || {})[m.key], hasFix = typeof rf === "number", rs = rsv(m);
+    var diff = rs - (m.plannedSave + m.plannedInv);
+    var saved = (m.n === 0 && !hasFix) ? "—" : eur.format(rs);
     var fx = m.fixTot ? ' Spese fisse pagate: ' + eur.format(m.paidSum) + ' su ' + eur.format(m.fixTot) + '.' : '';
     var det = m.n === 0 ? "Per questo mese non hai segnato spese, quindi non si può dire come è andata." + fx
       : "Il piano prevedeva " + eur.format(m.plannedSave + m.plannedInv) + " tra risparmio e investimenti. " + (diff >= 0 ? "Ti sono avanzati " + eur.format(diff) + " in più." : "Ti sono mancati " + eur.format(-diff) + ".") + fx + " " + recap(m);
-    return '<details class="month"' + (live ? " open" : "") + '><summary><div class="mhead"><b>' + mlabel(m.key) + (live ? ' <small style="text-transform:none;font-weight:500;color:var(--muted)">· in corso</small>' : "") + '</b><span class="badge ' + v.cls + '">' + v.text + '</span></div>'
-      + '<div class="mnums"><div><span>Entrate</span><b class="num">' + eur.format(m.salary + (m.extra || 0)) + '</b></div><div><span>Speso</span><b class="num">' + eur.format(m.A) + ' / ' + eur.format(m.V) + '</b></div><div><span>Risparmiato</span><b class="num">' + saved + '</b></div></div></summary>'
-      + '<div class="mbody">' + cats + (m.tripPlan > 0 || m.tripReal > 0 ? '<p class="small">Tragitti: stimati ' + eur.format(m.tripPlan) + ", reali " + eur.format(m.tripReal) + (m.tripReal !== m.tripPlan ? " (" + (m.tripReal < m.tripPlan ? "meno di " + eur.format(m.tripPlan - m.tripReal) : "più di " + eur.format(m.tripReal - m.tripPlan)) + " rispetto alla stima)" : "") + ".</p>" : "") + '<p class="small muted">' + det + "</p></div></details>";
+    return '<details class="month"' + (live || m.key === rfOpen ? " open" : "") + '><summary><div class="mhead"><b>' + mlabel(m.key) + (live ? ' <small style="text-transform:none;font-weight:500;color:var(--muted)">· in corso</small>' : "") + '</b><span class="badge ' + v.cls + '">' + v.text + '</span></div>'
+      + '<div class="mnums"><div><span>Entrate</span><b class="num">' + eur.format(m.salary + (m.extra || 0)) + '</b></div><div><span>Speso</span><b class="num">' + eur.format(m.A) + ' / ' + eur.format(m.V) + '</b></div><div><span>Risparmiato' + (hasFix ? ' ✎' : '') + '</span><b class="num">' + saved + '</b></div></div></summary>'
+      + '<div class="mbody">' + cats + (m.tripPlan > 0 || m.tripReal > 0 ? '<p class="small">Tragitti: stimati ' + eur.format(m.tripPlan) + ", reali " + eur.format(m.tripReal) + (m.tripReal !== m.tripPlan ? " (" + (m.tripReal < m.tripPlan ? "meno di " + eur.format(m.tripPlan - m.tripReal) : "più di " + eur.format(m.tripReal - m.tripPlan)) + " rispetto alla stima)" : "") + ".</p>" : "") + '<p class="small muted">' + det + "</p>"
+      + '<div class="rfix"><label>Risparmiato davvero (€)<input type="text" inputmode="decimal" autocomplete="off" data-rk="' + m.key + '" value="' + (hasFix ? txt(rf) : "") + '" placeholder="' + (m.n ? "stima: " + Math.round(m.realSaved) : "scrivi la cifra") + '"></label><button type="button" class="primary" data-rsave="' + m.key + '">Salva</button></div>'
+      + '<p class="small muted">' + (hasFix ? "Hai corretto tu questa cifra. Lascia vuoto e salva per tornare alla stima (" + eur.format(m.realSaved) + ")." : "La cifra sopra è una stima. Se in realtà hai risparmiato meno o più, scrivi quella vera.") + '</p></div></details>';
   }
   var yrSel = "";
   function renderYear() {
@@ -2671,18 +2676,26 @@ create policy "solo i miei dati" on stipendio_pilota
     var sel = $("st-year"); sel.innerHTML = years.map(function (y) { return '<option value="' + y + '"' + (y === yrSel ? " selected" : "") + ">" + y + "</option>"; }).join("");
     sel.onchange = function () { yrSel = this.value; renderYear(); };
     var ms = all.filter(function (m) { return m.key.slice(0, 4) === yrSel; }), sum = function (f) { return ms.reduce(function (a, m) { return a + f(m); }, 0); };
-    var inc = sum(function (m) { return m.salary + (m.extra || 0); }), spent = sum(function (m) { return m.A; }), saved = sum(function (m) { return m.realSaved; }), inv = sum(function (m) { return m.invested || 0; });
+    var inc = sum(function (m) { return m.salary + (m.extra || 0); }), spent = sum(function (m) { return m.A; }), saved = sum(function (m) { return rsv(m); }), inv = sum(function (m) { return m.invested || 0; });
     var ok = ms.filter(function (m) { return m.A <= m.V; }).length;
     $("st-year-stats").innerHTML = '<div><b class="num">' + eur.format(inc) + "</b>Entrate</div><div><b class=\"num\">" + eur.format(spent) + "</b>Speso nel budget variabile</div><div><b class=\"num\" style=\"color:" + (saved < 0 ? "var(--bad)" : "var(--accent)") + '">' + eur.format(saved) + "</b>Risparmiato</div><div><b class=\"num\">" + eur.format(inv) + "</b>Investito</div>";
     var avg = saved / ms.length, left = yrSel === String(NOW.getFullYear()) ? 12 - ms.length : 0;
     $("st-year-note").textContent = ms.length + (ms.length === 1 ? " mese registrato" : " mesi registrati") + ", bilancio ok in " + ok + "." + (inc > 0 ? " Hai messo da parte il " + Math.round(saved / inc * 100) + "% delle entrate." : "") + (left > 0 && ms.length >= 2 ? " Se continui così, a fine anno sarai a circa " + eur.format(saved + avg * left) + " risparmiati." : "");
   }
+  $("st-list").addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-rsave]"); if (!b) return;
+    var k = b.getAttribute("data-rsave"), inp = $("st-list").querySelector('input[data-rk="' + k + '"]'), t = (inp.value || "").trim();
+    S.realFix = S.realFix || {};
+    if (t === "") { delete S.realFix[k]; }
+    else { var neg = /^[-−]/.test(t), n = pnum(t.replace(/^[-−]\s*/, "")); if (neg) n = -n; if (isNaN(n)) { toast("Scrivi una cifra"); return; } S.realFix[k] = n; }
+    rfOpen = k; persist(); renderAll(); toast(t === "" ? "Tornato alla stima ✓" : "Risparmio corretto ✓");
+  });
   function renderStorico() {
     var keys = Object.keys(S.history).sort().reverse().filter(function (k) { return k !== S.monthKey; });
     var closed = keys.map(function (k) { return S.history[k]; });
     var okN = closed.filter(function (m) { return m.n > 0 && m.A <= m.V; }).length;
     var evaluated = closed.filter(function (m) { return m.n > 0; });
-    var tot = evaluated.reduce(function (a, m) { return a + m.realSaved; }, 0);
+    var tot = evaluated.reduce(function (a, m) { return a + rsv(m); }, 0);
     $("st-sub").textContent = closed.length
       ? "Mesi chiusi: " + closed.length + ". Bilancio ok in " + okN + " su " + evaluated.length + (evaluated.length ? ", risparmiato in tutto " + eur.format(tot) + " (" + Math.round(tot / Math.max(1, evaluated.reduce(function (a, m) { return a + m.salary + (m.extra || 0); }, 0)) * 100) + "% delle entrate)." : ".")
       : "Quando finisce il mese, qui trovi com'è andato. Per ora vedi quello in corso.";
@@ -3446,7 +3459,7 @@ create policy "solo i miei dati" on stipendio_pilota
   $("ip-ok").onclick = $("ip-bg").onclick = function () { $("infopop").hidden = true; };
   function mrLines(m) {
     var L = [], older = Object.keys(S.history).filter(function (k) { return k < m.key && k !== S.monthKey && S.history[k].n > 0; }).sort().reverse().slice(0, 3).map(function (k) { return S.history[k]; });
-    if (m.A <= m.V) L.push("Hai rispettato il budget" + (m.realSaved >= 1 ? ": ti sono avanzati circa " + eur.format(Math.round(m.realSaved)) + "." : "."));
+    if (m.A <= m.V) L.push("Hai rispettato il budget" + (rsv(m) >= 1 ? ": ti sono avanzati circa " + eur.format(Math.round(rsv(m))) + "." : "."));
     else L.push("Hai superato il budget di " + eur.format(Math.round(m.A - m.V)) + ".");
     if (older.length) {
       var avg = older.reduce(function (a, x) { return a + x.A; }, 0) / older.length, pc = avg > 0 ? Math.round((m.A - avg) / avg * 100) : 0;
@@ -3457,7 +3470,7 @@ create policy "solo i miei dati" on stipendio_pilota
     } else L.push("Hai speso " + eur.format(Math.round(m.A)) + ". Dal prossimo mese ti dico anche come va rispetto al solito.");
     var over = CATS.slice(0, 3).filter(function (c) { return (m.bud[c.id] || 0) > 0 && (m.by[c.id] || 0) > m.bud[c.id]; });
     if (over.length) L.push("Per il mese nuovo: tieni «" + over[0].name + "» sotto " + eur.format(Math.round(m.bud[over[0].id])) + ".");
-    else if (m.realSaved >= 1 && (S.goals || []).length) L.push("Per il mese nuovo: metti da parte quello che avanza, un tocco in Obiettivi.");
+    else if (rsv(m) >= 1 && (S.goals || []).length) L.push("Per il mese nuovo: metti da parte quello che avanza, un tocco in Obiettivi.");
     else L.push("Per il mese nuovo: vai avanti così.");
     return L;
   }
@@ -3495,8 +3508,8 @@ create policy "solo i miei dati" on stipendio_pilota
     box.hidden = false; $("todo-off").hidden = !guide; $("todo-off").onclick = function () { S.guide = false; persist(); renderTodo(); };
   }
   function sweepPick() {
-    var h = S.history || {}, ks = Object.keys(h).filter(function (k) { return k < S.monthKey && !(S.sweep || {})[k] && h[k] && h[k].n > 0 && Math.floor(h[k].realSaved) >= 1; }).sort();
-    return ks.length ? { key: ks[ks.length - 1], amt: Math.floor(h[ks[ks.length - 1]].realSaved) } : null;
+    var h = S.history || {}, ks = Object.keys(h).filter(function (k) { return k < S.monthKey && !(S.sweep || {})[k] && h[k] && h[k].n > 0 && Math.floor(rsv(h[k])) >= 1; }).sort();
+    return ks.length ? { key: ks[ks.length - 1], amt: Math.floor(rsv(h[ks[ks.length - 1]])) } : null;
   }
   function sweepGive(pk, gs) {
     var each = Math.floor(pk.amt / (gs.length || 1)), rest = pk.amt - each * gs.length;
@@ -3657,12 +3670,12 @@ create policy "solo i miei dati" on stipendio_pilota
       s1 += '<text x="' + (x + 19) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" style="fill:var(--muted)">' + sh3(m.key) + "</text>";
     });
     s1 += "</svg>";
-    var vals = ms.map(function (m) { return m.realSaved; }), tp = Math.max(0, Math.max.apply(null, vals)), bt = Math.min(0, Math.min.apply(null, vals));
+    var vals = ms.map(function (m) { return rsv(m); }), tp = Math.max(0, Math.max.apply(null, vals)), bt = Math.min(0, Math.min.apply(null, vals));
     var rng = (tp - bt) || 1, sc = (ph - 28) / rng, y0 = top + 12 + tp * sc;
     var s2 = '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" role="img" aria-label="Risparmiato per mese">';
     s2 += '<line x1="0" x2="' + W + '" y1="' + y0 + '" y2="' + y0 + '" style="stroke:var(--line)" stroke-width="1"/>';
     ms.forEach(function (m, i) {
-      var x = 8 + i * G + 10, v = m.realSaved, h = Math.abs(v) * sc, y = v >= 0 ? y0 - h : y0;
+      var x = 8 + i * G + 10, v = rsv(m), h = Math.abs(v) * sc, y = v >= 0 ? y0 - h : y0;
       s2 += '<rect x="' + x + '" y="' + y + '" width="28" height="' + Math.max(1, h) + '" rx="3" style="fill:' + (v >= 0 ? "var(--c-save)" : "var(--bad)") + '"/>';
       s2 += '<text x="' + (x + 14) + '" y="' + (v >= 0 ? y - 3 : y + h + 11) + '" text-anchor="middle" font-size="10" style="fill:var(--muted)">' + Math.round(v) + "</text>";
       s2 += '<text x="' + (x + 14) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="11" style="fill:var(--muted)">' + sh3(m.key) + "</text>";
@@ -4362,7 +4375,7 @@ create policy "solo i miei dati" on stipendio_pilota
   }
   function recapHtml(m) {
     if (!m.n) return "";
-    var pv = prevSnap(m), ch = pv && pv.A > 0 ? Math.round((m.A - pv.A) / pv.A * 100) : null, sv = m.realSaved || 0;
+    var pv = prevSnap(m), ch = pv && pv.A > 0 ? Math.round((m.A - pv.A) / pv.A * 100) : null, sv = rsv(m) || 0;
     function box(l, v, sub) { return '<div class="rcb"><span>' + l + '</span><b class="num">' + v + "</b><small>" + sub + "</small></div>"; }
     var h = '<div class="rc">' + box("Speso", eur.format(m.A), "su " + eur.format(m.V) + " di budget")
       + box("Messo da parte", eur.format(Math.max(0, sv)), "previsti " + eur.format(m.plannedSave + (m.plannedInv || 0)))
@@ -5966,6 +5979,9 @@ create policy "solo i miei dati" on stipendio_pilota
   }
   window.__cy = function () { return cyBuild(); };
   var CHANGELOG = [
+    { id: "2026-12-10a", date: "10 dicembre · nuovo", items: [
+      ["Risparmiato davvero", "In Storico, aprendo un mese trovi il campo «Risparmiato davvero»: se la stima non torna, scrivi la cifra vera e viene usata ovunque (riepilogo, grafici, totali). Lascia vuoto per tornare alla stima."]
+    ] },
     { id: "2026-12-04a", date: "4 dicembre · nuovo", items: [
       ["Straordinario solo come lo segni tu", "L'app non calcola più lo straordinario dalle ore del turno: conta solo quello che aggiungi con + e − quando tocchi un giorno."]
     ] },
